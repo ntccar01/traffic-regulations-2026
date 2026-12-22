@@ -1,0 +1,7 @@
+# 排除原始簡報檔與系統暫存檔（不推上公開網站，保持網頁版輕量）
+*.pptx
+*.ppt
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

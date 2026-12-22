@@ -1,0 +1,1265 @@
+/* ==========================================================================
+   道安講習互動教材｜共用視覺樣式表 (course-theme.css)
+   架構：方案 B 單課模組化（可完整複製給後續第 3、4 門課程複用）
+   特色：深色投影高對比、單行緊湊導覽、🔴 紅字重點透視鏡模式
+   ========================================================================== */
+
+:root {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card-soft: #273449;
+  --bg-deep: #0b1120;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --amber: #f59e0b;
+  --danger: #ef4444;
+  --red-key: #ff6b6b;
+  --success: #22c55e;
+  --purple: #a855f7;
+  --border: rgba(148, 163, 184, 0.22);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  background: radial-gradient(circle at 15% 15%, #1e293b 0%, #0f172a 60%, #090d16 100%);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 🔴 原簡報紅字重點標示系統 ---------- */
+.red-key {
+  color: var(--red-key);
+  font-weight: 900;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  padding: 0 5px;
+  border-radius: 5px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: all 0.25s ease;
+}
+
+/* 紅字透視鏡模式：一鍵讓全場鎖定所有紅字考點 */
+body.red-focus-mode .prose-text,
+body.red-focus-mode .card-body-text,
+body.red-focus-mode .law-text,
+body.red-focus-mode .statute-item {
+  color: rgba(148, 163, 184, 0.35) !important;
+}
+
+body.red-focus-mode .red-key {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #dc2626, #ef4444) !important;
+  border-color: #fca5a5 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+  padding: 1px 6px;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.42);
+  vertical-align: middle;
+}
+
+.humor-note {
+  background: rgba(245, 158, 11, 0.14);
+  border-left: 4px solid var(--amber);
+  color: #fde68a;
+  padding: clamp(7px, 1.1vh, 11px) 13px;
+  border-radius: 0 10px 10px 0;
+  font-size: clamp(0.84rem, 1.4vh, 1.04rem);
+  line-height: 1.48;
+  margin-top: auto;
+}
+
+/* ---------- 頂部單行導覽列（全尺寸自適應，絕不出現白色橫向捲軸） ---------- */
+header {
+  flex-shrink: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.brand { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.brand-badge {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.brand h1 { font-size: clamp(0.86rem, 1.08vw, 1.04rem); font-weight: 900; color: #fff; white-space: nowrap; }
+
+.nav-steps { display: flex; gap: 4px; flex-wrap: nowrap; overflow: hidden; flex-shrink: 1; }
+.nav-btn {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+  font-weight: 700;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.nav-btn:hover { color: #fff; border-color: var(--accent); }
+.nav-btn.active {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
+}
+.nav-time { font-size: 0.66rem; background: rgba(255,255,255,0.16); padding: 1px 4px; border-radius: 4px; }
+
+.header-tools { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+.tool-btn {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: clamp(0.72rem, 0.82vw, 0.78rem);
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 1480px) {
+  .brand-badge { display: none; }
+}
+@media (max-width: 1320px) {
+  .nav-time { display: none; }
+  .nav-btn { padding: 4px 7px; }
+  .tool-btn, .savings-pill { padding: 4px 7px; font-size: 0.73rem; }
+}
+@media (max-width: 1120px) {
+  .brand h1 { display: none; }
+}
+.tool-btn:hover { background: var(--accent); color: #0f172a; }
+
+.tool-btn.red-toggle {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+.tool-btn.red-toggle.active {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: #fff;
+  border-color: #fecaca;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+}
+
+.timer-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 3px 7px;
+  border-radius: 8px;
+}
+.timer-display {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--amber);
+  min-width: 48px;
+  text-align: center;
+}
+.timer-btn {
+  background: var(--bg-card-soft);
+  color: #fff;
+  border: none;
+  padding: 3px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.timer-btn:hover { background: var(--accent); color: #0f172a; }
+
+/* ---------- 主內容區（自適應螢幕高度，免捲軸一頁滿版） ---------- */
+main {
+  flex: 1;
+  min-height: 0;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(6px, 1.3vh, 16px) clamp(12px, 1.8vw, 22px) clamp(6px, 1vh, 12px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.section { display: none; animation: fadeIn 0.28s ease; flex: 1; min-height: 0; flex-direction: column; }
+.section.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: clamp(6px, 1.2vh, 14px);
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.section-tag { color: var(--accent); font-weight: 800; font-size: clamp(0.78rem, 1.2vh, 0.92rem); margin-bottom: 1px; letter-spacing: 0.8px; }
+.section-title { font-size: clamp(1.16rem, 2.35vh, 1.92rem); font-weight: 900; line-height: 1.2; }
+.section-sub { color: #cbd5e1; font-size: clamp(0.82rem, 1.35vh, 1.06rem); margin-top: 2px; }
+
+.cta-btn {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+  transition: transform 0.2s ease;
+}
+.cta-btn:hover { transform: translateY(-2px); }
+
+.ghost-btn {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- 關卡 1：開場與第 1 課已掃雷牆 ---------- */
+/* ---------- 關卡 1：清爽大視覺開場舞台（左 62% 主圖 ＋ 右 38% 路線卡，全高度自適應） ---------- */
+.hero-stage-grid {
+  display: grid;
+  grid-template-columns: 1.52fr 1fr;
+  gap: clamp(10px, 1.6vw, 20px);
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 960px) { .hero-stage-grid { grid-template-columns: 1fr; } }
+
+.hero-visual-stage {
+  margin: 0 !important;
+  padding: clamp(6px, 1vh, 12px);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(11, 17, 32, 0.96));
+  border: 2px solid rgba(245, 158, 11, 0.55);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.hero-visual-stage img {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - 185px) !important;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.hero-side-card {
+  gap: clamp(6px, 1.1vh, 12px);
+  padding: clamp(10px, 1.7vh, 22px) !important;
+  justify-content: space-between;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.roadmap-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.9vh, 9px);
+}
+.roadmap-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: clamp(6px, 1vh, 10px) 12px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.roadmap-item:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  transform: translateX(4px);
+}
+.roadmap-num {
+  width: clamp(28px, 3.8vh, 34px);
+  height: clamp(28px, 3.8vh, 34px);
+  border-radius: 9px;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #fff;
+  font-weight: 900;
+  font-size: clamp(0.84rem, 1.3vh, 0.96rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.roadmap-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.roadmap-text strong {
+  font-size: clamp(0.9rem, 1.55vh, 1.06rem);
+  color: #fff;
+  line-height: 1.25;
+}
+.roadmap-text small {
+  font-size: clamp(0.76rem, 1.25vh, 0.88rem);
+  color: #cbd5e1;
+  line-height: 1.25;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+  align-items: stretch;
+  flex: 1;
+}
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+.panel-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(16px, 2.2vh, 24px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-quote { font-size: clamp(1.04rem, 2.05vh, 1.58rem); font-weight: 900; line-height: 1.36; margin-bottom: 6px; }
+.hero-quote span { color: var(--amber); }
+
+.hero-visual-wrap {
+  margin: 10px 0 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(245, 158, 11, 0.55);
+  background: #0b1120;
+  cursor: zoom-in;
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.hero-visual-wrap:hover {
+  transform: translateY(-2px);
+  border-color: var(--amber);
+}
+.hero-visual-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  display: block;
+  object-fit: contain;
+}
+.hero-visual-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* 圖片點擊全螢幕放大燈箱 */
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.9);
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+.img-lightbox.open { display: flex; animation: fadeIn 0.2s ease; }
+.img-lightbox img {
+  max-width: 94vw;
+  max-height: 90vh;
+  border-radius: 16px;
+  border: 2px solid rgba(245, 158, 11, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.value-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+.value-pill {
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 10px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+.value-pill:hover { transform: translateY(-3px); border-color: var(--amber); }
+.value-num { font-size: 1.5rem; font-weight: 900; color: var(--danger); margin-bottom: 4px; }
+.value-pill:nth-child(2) .value-num { color: var(--amber); }
+.value-pill:nth-child(3) .value-num { color: var(--accent); }
+.value-label { font-size: 0.96rem; color: #f1f5f9; font-weight: 700; line-height: 1.38; }
+
+.recap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.recap-chip {
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.recap-chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+.recap-chip.checked {
+  border-color: rgba(34, 197, 94, 0.65);
+  background: rgba(34, 197, 94, 0.12);
+}
+.recap-chip-title { font-weight: 900; font-size: 1.04rem; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.recap-chip-sub { font-size: 0.9rem; color: #cbd5e1; margin-top: 5px; line-height: 1.42; }
+
+.recap-detail-box {
+  margin-top: 12px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* ---------- 關卡 2：分頁切換＋違規記點生命條 ---------- */
+.sub-tabs {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(6px, 1.1vh, 12px);
+  flex-shrink: 0;
+}
+.sub-tab-btn {
+  background: var(--bg-card);
+  color: #cbd5e1;
+  border: 1px solid var(--border);
+  padding: clamp(5px, 0.9vh, 9px) 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: clamp(0.84rem, 1.4vh, 0.98rem);
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+.sub-tab-btn.active {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* 長輩友善：2 張大卡片分頁控制列 */
+.pager-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(6px, 1.1vh, 14px);
+  padding: clamp(6px, 0.9vh, 10px) 14px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.pager-btn {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #fff;
+  border: none;
+  padding: clamp(6px, 0.9vh, 9px) 18px;
+  border-radius: 10px;
+  font-size: clamp(0.86rem, 1.4vh, 1rem);
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pager-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
+.pager-btn:disabled {
+  background: var(--bg-card-soft);
+  color: #64748b;
+  cursor: not-allowed;
+}
+.pager-indicator {
+  font-size: clamp(0.88rem, 1.45vh, 1.04rem);
+  font-weight: 900;
+  color: #fde68a;
+}
+
+.tab-pane { display: none; flex: 1; min-height: 0; }
+.tab-pane.active { display: flex; flex-direction: column; animation: fadeIn 0.25s ease; }
+
+.info-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(10px, 1.5vw, 18px);
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.info-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) {
+  .info-grid-2, .info-grid-3 { grid-template-columns: 1fr; }
+}
+
+.law-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 16px;
+  padding: clamp(12px, 1.8vh, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  height: 100%;
+}
+.law-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 10px;
+}
+.law-card-title { font-size: 1.32rem; font-weight: 900; color: #fff; line-height: 1.3; }
+.law-ref {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.16);
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.law-text { font-size: 1.18rem; line-height: 1.72; color: #f1f5f9; }
+
+/* 圖片型法規卡片（支援點擊全螢幕放大） */
+.law-card.is-image-card {
+  padding: 12px;
+  gap: 10px;
+  justify-content: center;
+}
+.law-card-img-wrap {
+  position: relative;
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  background: #0b1120;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.law-card-img-wrap:hover {
+  transform: translateY(-2px);
+  border-color: var(--amber);
+}
+.law-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - 280px);
+  object-fit: contain;
+  display: block;
+}
+
+/* 違規記點生命條互動模擬器 */
+.points-sim-wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+}
+@media (max-width: 900px) { .points-sim-wrap { grid-template-columns: 1fr; } }
+
+.hp-bar-outer {
+  height: 28px;
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  margin: 12px 0;
+}
+.hp-seg {
+  flex: 1;
+  border-right: 1px solid rgba(15, 23, 42, 0.8);
+  background: #22c55e;
+  transition: background 0.3s ease;
+}
+.hp-seg.used { background: #ef4444; }
+.hp-seg.warn { background: #f59e0b; }
+
+.violation-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.vio-btn {
+  background: var(--bg-card-soft);
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 12px 13px;
+  border-radius: 11px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 800;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.vio-btn:hover { border-color: var(--danger); background: rgba(239, 68, 68, 0.16); }
+.vio-pts {
+  background: rgba(239, 68, 68, 0.26);
+  color: #fecaca;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.points-status-banner {
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-weight: 800;
+  font-size: 1.12rem;
+  line-height: 1.58;
+  border: 1px solid var(--border);
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+}
+.points-status-banner.warning { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+.points-status-banner.danger { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(239, 68, 68, 0.6); }
+
+/* ---------- 關卡 3：馬路大法官 SVG 互動判案場 ---------- */
+.judge-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 920px) { .judge-layout { grid-template-columns: 1fr; } }
+
+.svg-stage {
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  overflow: hidden;
+}
+.svg-stage svg { width: 100%; max-height: 310px; height: auto; }
+
+.stamp-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  border: 3px solid #ef4444;
+  color: #fecaca;
+  background: rgba(153, 27, 27, 0.88);
+  font-weight: 900;
+  font-size: 1rem;
+  border-radius: 8px;
+  transform: rotate(8deg) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stamp-badge.show {
+  opacity: 1;
+  transform: rotate(8deg) scale(1);
+}
+
+.judge-options { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.judge-opt-btn {
+  background: var(--bg-card-soft);
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 13px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.08rem;
+  font-weight: 800;
+  text-align: left;
+  line-height: 1.45;
+  transition: all 0.2s ease;
+}
+.judge-opt-btn:hover { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+.judge-opt-btn.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.2); color: #bbf7d0; }
+.judge-opt-btn.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+
+.judge-verdict {
+  display: none;
+  margin-top: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 1.08rem;
+  line-height: 1.66;
+}
+.judge-verdict.show { display: block; animation: fadeIn 0.25s ease; }
+
+/* ---------- 關卡 4：荷包失血 3D 翻牌賽（長輩友善：每頁 2 張超大卡） ---------- */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+.filter-btn {
+  background: var(--bg-card);
+  color: #cbd5e1;
+  border: 1px solid var(--border);
+  padding: 7px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.filter-btn.active { background: var(--amber); color: #0f172a; border-color: transparent; }
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+@media (max-width: 820px) { .flip-grid { grid-template-columns: 1fr; } }
+
+.flip-card {
+  perspective: 1000px;
+  min-height: clamp(205px, 34vh, 355px);
+  cursor: pointer;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(205px, 34vh, 355px);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: clamp(12px, 1.8vh, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1.5px solid var(--border);
+}
+.flip-front.is-img-face,
+.flip-back.is-img-face {
+  padding: 8px;
+  justify-content: center;
+  align-items: center;
+  background: #0b1120;
+  overflow: hidden;
+}
+.flip-face-img {
+  width: 100%;
+  height: 100%;
+  max-height: clamp(188px, 32vh, 336px);
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+.flip-zoom-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fde68a;
+  border: 1.5px solid rgba(245, 158, 11, 0.65);
+  font-size: 0.84rem;
+  font-weight: 900;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: zoom-in;
+  z-index: 5;
+  transition: all 0.2s ease;
+}
+.flip-zoom-btn:hover {
+  background: var(--amber);
+  color: #0f172a;
+}
+.flip-front {
+  background: linear-gradient(155deg, #1e293b, #0f172a);
+}
+.flip-front:hover { border-color: var(--amber); }
+.flip-back {
+  background: linear-gradient(155deg, #2b1620, #161d2f);
+  border-color: rgba(239, 68, 68, 0.6);
+  transform: rotateY(180deg);
+  overflow-y: auto;
+}
+.flip-cat { font-size: 0.88rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+.flip-q { font-size: 1.38rem; font-weight: 900; line-height: 1.38; margin: 10px 0; color: #fff; }
+.flip-teaser { font-size: 1.1rem; color: #cbd5e1; line-height: 1.6; }
+.flip-hint { font-size: 0.96rem; color: var(--amber); font-weight: 900; text-align: right; }
+.flip-fine { font-size: 1.36rem; font-weight: 900; color: #fca5a5; margin-bottom: 8px; }
+.flip-ans { font-size: 1.08rem; line-height: 1.64; color: #f8fafc; }
+
+/* 臨停距離口訣條 */
+.ruler-strip {
+  margin-top: clamp(6px, 1vh, 12px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(6px, 0.9vh, 11px) 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 820px) { .ruler-strip { grid-template-columns: repeat(2, 1fr); } }
+.ruler-box {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: clamp(6px, 0.85vh, 10px) 8px;
+  text-align: center;
+  color: inherit;
+  font-family: inherit;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.ruler-box.is-clickable {
+  cursor: zoom-in;
+}
+.ruler-box.is-clickable:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+  background: rgba(245, 158, 11, 0.08);
+}
+.ruler-zoom-tag {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: clamp(0.7rem, 1.05vh, 0.78rem);
+  font-weight: 900;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.ruler-num { font-size: clamp(1rem, 1.85vh, 1.34rem); font-weight: 900; color: var(--amber); }
+.ruler-desc { font-size: clamp(0.74rem, 1.2vh, 0.92rem); color: #e2e8f0; margin-top: 2px; line-height: 1.32; }
+
+/* ---------- 關卡 5：壓軸 8 題快問快答 ---------- */
+.quiz-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  flex: 1;
+}
+@media (max-width: 900px) { .quiz-wrap { grid-template-columns: 1fr; } }
+
+.quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+.quiz-q { font-size: 1.36rem; font-weight: 900; line-height: 1.48; margin-bottom: 14px; }
+.quiz-opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.quiz-opt {
+  background: var(--bg-card-soft);
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 13px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.45;
+  transition: all 0.2s ease;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+.quiz-opt.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.22); color: #bbf7d0; }
+.quiz-opt.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.2); color: #fecaca; }
+
+.quiz-explain {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  display: none;
+}
+.quiz-explain.show { display: block; animation: fadeIn 0.25s ease; }
+
+.mantra-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.mantra-item {
+  background: var(--bg-card-soft);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 12px 12px 0;
+  padding: 13px 15px;
+  font-size: 1.08rem;
+  line-height: 1.56;
+}
+.mantra-item strong { color: #fde68a; display: block; margin-bottom: 4px; font-size: 1.14rem; }
+
+/* ---------- 底部操作列 ---------- */
+footer {
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.94);
+  border-top: 1px solid var(--border);
+  padding: 7px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 彈窗：完整紅字條文速查 ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+.modal-box {
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  width: min(1020px, 96vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.modal-search {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  width: 260px;
+}
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.statute-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 1.06rem;
+  line-height: 1.68;
+}
+.statute-item h4 {
+  color: #7dd3fc;
+  font-size: 1.14rem;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ---------- 互動 B：💰 今日賺回學費即時省錢計數器 ---------- */
+.savings-pill {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.25));
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+.savings-pill:hover {
+  background: rgba(34, 197, 94, 0.32);
+  color: #fff;
+}
+.savings-pill.pop {
+  transform: scale(1.16);
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+}
+
+/* ---------- 互動 A：STEP 2 處罰名詞 3 題閃電盲猜 ---------- */
+.mini-quiz-panel {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96));
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+.mini-quiz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mini-quiz-body {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: none;
+}
+.mini-quiz-body.open { display: block; animation: fadeIn 0.22s ease; }
+.mini-quiz-q {
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #fde68a;
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+.mini-quiz-opts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mini-quiz-opt {
+  flex: 1 1 220px;
+  background: var(--bg-card-soft);
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.mini-quiz-opt:hover { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+.mini-quiz-opt.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.22); color: #bbf7d0; }
+.mini-quiz-opt.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.2); color: #fecaca; }
+.mini-quiz-exp {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border-left: 4px solid var(--success);
+  font-size: 1.04rem;
+  line-height: 1.56;
+  color: #e2e8f0;
+  display: none;
+}
+.mini-quiz-exp.show { display: block; animation: fadeIn 0.2s ease; }
+
+/* ---------- 互動 D：破冰快閃提問彈窗 ---------- */
+.icebreaker-box {
+  background: linear-gradient(155deg, #1e293b, #0f172a);
+  border: 2px solid rgba(245, 158, 11, 0.65);
+  border-radius: 20px;
+  width: min(760px, 94vw);
+  padding: 24px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.icebreaker-q {
+  font-size: 1.52rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.48;
+  margin: 14px 0;
+}
+.icebreaker-tip {
+  background: rgba(245, 158, 11, 0.14);
+  border-left: 4px solid var(--amber);
+  color: #fde68a;
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  font-size: 1.12rem;
+  line-height: 1.58;
+  display: none;
+  margin-bottom: 14px;
+}
+.icebreaker-tip.show { display: block; animation: fadeIn 0.2s ease; }
+
+/* ---------- 關卡 5 底部：收尾回本總結條 ---------- */
+.finale-strip {
+  margin-top: clamp(6px, 1vh, 12px);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
+  border: 1.5px solid rgba(34, 197, 94, 0.5);
+  border-radius: 12px;
+  padding: clamp(7px, 1vh, 12px) 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.finale-text {
+  font-size: clamp(0.82rem, 1.35vh, 1rem);
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+.finale-text strong { color: #86efac; }
+
+/* ---------- 矮螢幕筆電／高縮放自動緊湊保護（確保零捲軸！） ---------- */
+@media (max-height: 740px) {
+  .section-sub { display: none; }
+  footer { padding: 4px 14px; font-size: 0.76rem; }
+  #hero-start-btn { padding: 8px 14px !important; font-size: 0.96rem !important; }
+  .svg-stage { min-height: 220px; padding: 8px; }
+  .svg-stage svg { max-height: calc(100vh - 230px); }
+}
+
+/* ---------- 🎯 講師投影雷射筆模式（pointer-events: none，完全不影響點擊！） ---------- */
+body.laser-mode,
+body.laser-mode * {
+  cursor: none !important;
+}
+
+.laser-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ff2a2a 42%, rgba(239, 68, 68, 0.85) 70%, rgba(239, 68, 68, 0) 100%);
+  box-shadow:
+    0 0 8px 3px rgba(255, 42, 42, 0.9),
+    0 0 22px 8px rgba(239, 68, 68, 0.55);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.12s ease;
+  will-change: transform;
+}
+
+body.laser-mode .laser-dot.visible {
+  opacity: 1;
+}
+
+.laser-ripple {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border-radius: 50%;
+  border: 2.5px solid #ff4d4d;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+  pointer-events: none;
+  z-index: 9998;
+  animation: laserRippleAnim 0.48s ease-out forwards;
+}
+
+@keyframes laserRippleAnim {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+

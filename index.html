@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>交通法令實戰防雷攻略｜道安講習 50 分鐘互動教材</title>
+  <link rel="stylesheet" href="css/course-theme.css" />
+</head>
+<body>
+  <!-- ==================== 頂部單行導覽列 ==================== -->
+  <header>
+    <div class="brand">
+      <span class="brand-badge" id="brand-badge">道安講習｜第 2 門課</span>
+      <h1 id="brand-title">交通法令實戰防雷攻略</h1>
+    </div>
+
+    <nav class="nav-steps" id="nav-steps" aria-label="課程關卡導覽"></nav>
+
+    <div class="header-tools">
+      <button class="savings-pill" id="savings-pill" title="點擊查看本堂課已幫大家省下的罰鍰總結">💰 已省 $0</button>
+      <button class="tool-btn red-toggle" id="laser-toggle-btn" title="開啟投影雷射筆（不影響點擊！快捷鍵：L）">🎯 雷射筆</button>
+      <button class="tool-btn" id="open-icebreaker-btn" title="隨機抽一題生活破冰提問，一秒炒熱教室氣氛">🎲 破冰提問</button>
+      <button class="tool-btn red-toggle" id="red-focus-btn" title="一鍵高亮原簡報所有紅字重點">🔴 紅字透視</button>
+      <button class="tool-btn" id="open-statute-btn" title="查詢完整紅字法條原文">📖 條文速查</button>
+      <div class="timer-box">
+        <span class="timer-display" id="timer-display">50:00</span>
+        <button class="timer-btn" id="timer-start">開始</button>
+        <button class="timer-btn" id="timer-reset">重置</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容區（方案 1：5 大實戰關卡） ==================== -->
+  <main id="main-scroll">
+    <!-- ========== 關卡 1：開場破冰（00:00–04:00） ========== -->
+    <section class="section active" id="step1">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">STEP 1｜00:00–04:00（4 分鐘）</div>
+          <h2 class="section-title">今天不唸法條催眠曲，來練「日常隱形罰單防身術」！</h2>
+          <p class="section-sub">畫面中以 <span class="red-key">紅字標亮</span> 的都是法規核心重點；右上角可隨時開啟「🎯 雷射筆（L）」或「🎲 破冰提問」。</p>
+        </div>
+      </div>
+
+      <div class="hero-stage-grid">
+        <!-- 左側超大主視覺插圖舞台 -->
+        <div class="hero-visual-stage hero-visual-wrap" id="hero-visual-wrap" title="點擊放大全螢幕檢視">
+          <img src="assets/step1_law_purpose.webp" alt="道路交通法規：加強交通管理、維護交通秩序、確保交通安全，保護自己與家人的安全" />
+          <span class="hero-visual-badge">🔍 點擊全螢幕放大投影</span>
+        </div>
+
+        <!-- 右側精簡開場導覽卡 -->
+        <div class="panel-card hero-side-card">
+          <div class="hero-quote" style="margin-bottom:6px;">
+            第 1 課我們防的是 <span>2026 最新大地雷</span>，<br />
+            這 50 分鐘要教你防 <span>每天都在踩的日常罰單</span>！
+          </div>
+
+          <div class="roadmap-list" id="hero-roadmap">
+            <button type="button" class="roadmap-item" data-goto="1">
+              <span class="roadmap-num">02</span>
+              <span class="roadmap-text"><strong>法規架構與 15 種處罰</strong><small>誰會被罰？吊扣／吊銷／沒入差別（10分）</small></span>
+            </button>
+            <button type="button" class="roadmap-item" data-goto="2">
+              <span class="roadmap-num">03</span>
+              <span class="roadmap-text"><strong>舉發、記點與 30 天救濟</strong><small>7天檢舉、12點生命條、驗車與加刑（12分）</small></span>
+            </button>
+            <button type="button" class="roadmap-item" data-goto="3">
+              <span class="roadmap-num">04</span>
+              <span class="roadmap-text"><strong>馬路大法官：6 大路權現場</strong><small>無號誌路口、山路會車、救護車與開門（12分）</small></span>
+            </button>
+            <button type="button" class="roadmap-item" data-goto="4">
+              <span class="roadmap-num">05</span>
+              <span class="roadmap-text"><strong>荷包翻牌賽＆臨停 10-5-60-40</strong><small>國道佔道、逃磅9萬、平交道與車禍移車（12分）</small></span>
+            </button>
+          </div>
+
+          <div class="humor-note" style="margin-top:0;">
+            💰 <strong>把今天的學費賺回來：</strong>如果大家上課能夠專心聽，或許就有機會幫你省下荷包、避免車牌被扣，或保住駕照……等，把今天的上課費用給賺回來了！
+          </div>
+
+          <button class="cta-btn" id="hero-start-btn" style="width:100%; padding:13px 20px; font-size:1.12rem;">🚀 開始闖關：進入法規與處罰 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 新關卡 2：法規架構與處罰體系（04:00–14:00，14 張圖＋互動 A） ========== -->
+    <section class="section" id="step2">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">STEP 2｜04:00–14:00（10 分鐘）</div>
+          <h2 class="section-title">法規架構與處罰體系：誰會被罰？吊扣、吊銷、沒入差在哪？</h2>
+          <p class="section-sub">完整掌握我國交通法規層級、三大安全維護規範、7 大處罰對象與 15 種處罰種類（點擊任一圖解皆可全螢幕放大！）。</p>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="framework-tabs">
+        <button class="sub-tab-btn active" data-fw="arch">🏛️ 法規層級與架構（4 張）</button>
+        <button class="sub-tab-btn" data-fw="safe">🛡️ 安全維護三大規範（6 張）</button>
+        <button class="sub-tab-btn" data-fw="punish">⚖️ 處罰對象與 15 種處罰（4 張＋盲猜互動）</button>
+      </div>
+
+      <!-- 互動 A：處罰名詞 3 題閃電盲猜（切到分頁三或點擊展開遊玩） -->
+      <div class="mini-quiz-panel" id="punish-mini-quiz-panel" style="display:none;">
+        <div class="mini-quiz-head">
+          <div style="font-size:1.06rem; font-weight:900; color:#fde68a;">
+            ⚡ 處罰名詞「3 題閃電盲猜」：9 成民眾都搞混的吊扣／吊銷／沒入！
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="mini-quiz-counter" style="font-size:0.9rem; color:#7dd3fc; font-weight:800;">第 1 / 3 題</span>
+            <button class="cta-btn" id="toggle-mini-quiz-btn" style="padding:6px 14px; font-size:0.9rem;">🎮 展開考考大家</button>
+          </div>
+        </div>
+        <div class="mini-quiz-body" id="mini-quiz-body">
+          <div class="mini-quiz-q" id="mini-quiz-q"></div>
+          <div class="mini-quiz-opts" id="mini-quiz-opts"></div>
+          <div class="mini-quiz-exp" id="mini-quiz-exp"></div>
+          <div style="margin-top:10px; display:flex; justify-content:space-between;">
+            <button class="ghost-btn" id="mini-quiz-prev">← 上一題</button>
+            <button class="ghost-btn" id="mini-quiz-next">下一題 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid-2" id="framework-grid"></div>
+      <div class="pager-bar">
+        <button class="pager-btn" id="fw-prev-btn">◀ 上一頁</button>
+        <span class="pager-indicator" id="fw-page-info">第 1 / 2 頁（每頁 2 張大圖）</span>
+        <button class="pager-btn" id="fw-next-btn">下一頁 ▶</button>
+      </div>
+    </section>
+
+    <!-- ========== 關卡 3：紅單防身術（舉發、記點、救濟）（14:00–26:00） ========== -->
+    <section class="section" id="step3">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">STEP 3｜14:00–26:00（12 分鐘）</div>
+          <h2 class="section-title">紅單防身術：民眾檢舉、12 點生命條與 30 天逃生門</h2>
+          <p class="section-sub">別以為繳完錢就沒事！搞懂舉發規則、違規記點補血法（1 年 2 次最多抵 4 點）與 30 天申訴期限。</p>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="step3-tabs">
+        <button class="sub-tab-btn active" data-tab="tab-report">📸 檢舉／測速／連續舉發＆翹課</button>
+        <button class="sub-tab-btn" data-tab="tab-points">❤️ 違規記點 12 點生命條（互動）</button>
+        <button class="sub-tab-btn" data-tab="tab-remedy">⚖️ 救濟 30 天／驗車／加刑 1/2 紅線</button>
+      </div>
+
+      <!-- Tab 1（每頁 2 張大卡片，長輩友善） -->
+      <div class="tab-pane active" id="tab-report">
+        <div class="info-grid-2" id="step2-report-grid"></div>
+        <div class="pager-bar">
+          <button class="pager-btn" id="report-prev-btn">◀ 上一頁</button>
+          <span class="pager-indicator" id="report-page-info">第 1 / 2 頁（每頁 2 張重點大卡）</span>
+          <button class="pager-btn" id="report-next-btn">下一頁 ▶</button>
+        </div>
+      </div>
+
+      <!-- Tab 2：記點生命條 -->
+      <div class="tab-pane" id="tab-points">
+        <div class="points-sim-wrap">
+          <div class="panel-card">
+            <h3 style="font-size:1.22rem; font-weight:900; margin-bottom:6px;">🎮 點點看：不小心違規幾次，駕照就陣亡？</h3>
+            <p style="font-size:1.02rem; color:#cbd5e1; line-height:1.55;">依條例 §63 依危害程度記 <span class="red-key">1 點至 3 點</span>（已吊扣或吊銷者不予記點）。點擊下方按鈕模擬扣血：</p>
+            <div class="violation-btn-grid" id="violation-btn-grid"></div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-btn" id="btn-course-discount" style="font-size:0.98rem; padding:10px 16px;">🎓 滿 6 點自費道安講習抵 2 點（1 年限 2 次／最多抵 4 點）</button>
+              <button class="ghost-btn" id="btn-points-reset" style="font-size:0.96rem;">🔄 重置點數</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="font-size:1.22rem; font-weight:900;">🪪 你的駕照年度生命條（1 年內上限 12 點）</h3>
+              <span id="points-count-label" style="font-size:1.35rem; font-weight:900; color:#f59e0b;">0 / 12 點</span>
+            </div>
+            <div class="hp-bar-outer" id="hp-bar-outer"></div>
+            <div class="points-status-banner" id="points-status-banner"></div>
+
+            <div class="law-card" style="margin-top:14px; min-height:auto; padding:16px 18px; background:rgba(15,23,42,0.75);">
+              <div class="law-card-head">
+                <span class="law-card-title" style="font-size:1.14rem;">🚨 吊銷與重考年限（條例 §67、§67-1）</span>
+                <span class="law-ref">終身重考門檻</span>
+              </div>
+              <div class="law-text" style="font-size:1.06rem;">
+                曾受<span class="red-key">吊銷駕照，不得考領期間計達 6 年以上</span> → <span class="red-key">終身不得考領駕照</span>！<br />
+                符合條件想重新考領須執行滿：<strong>死亡逾 12 年｜重傷逾 10 年｜受傷逾 8 年｜其他逾 6 年</strong>（115/6/30 起另須完成駕訓結業）。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3（每頁 2 張大卡片，長輩友善） -->
+      <div class="tab-pane" id="tab-remedy">
+        <div class="info-grid-2" id="step2-remedy-grid"></div>
+        <div class="pager-bar">
+          <button class="pager-btn" id="remedy-prev-btn">◀ 上一頁</button>
+          <span class="pager-indicator" id="remedy-page-info">第 1 / 2 頁（每頁 2 張重點大卡）</span>
+          <button class="pager-btn" id="remedy-next-btn">下一頁 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 關卡 4：馬路大法官 6 大互動 SVG 判案場（26:00–38:00） ========== -->
+    <section class="section" id="step4">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">STEP 4｜26:00–38:00（12 分鐘）</div>
+          <h2 class="section-title">馬路大法官：6 大最愛吵架路權現場，你判誰該讓？</h2>
+          <p class="section-sub">先讓全場舉手投票，再按下選項揭曉動畫與手繪圖解！（每解一案，右上角「💰 已省金額」立即入帳！）</p>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="judge-tabs"></div>
+
+      <div class="judge-layout">
+        <div class="svg-stage">
+          <div class="stamp-badge" id="judge-stamp">判決印章</div>
+          <div id="svg-stage-content" style="width:100%;"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3 id="judge-title" style="font-size:1.26rem; font-weight:900; color:#fde68a; margin-bottom:8px; line-height:1.38;"></h3>
+          <p id="judge-question" style="font-size:1.14rem; line-height:1.62; color:#f1f5f9;"></p>
+          <div class="judge-options" id="judge-options"></div>
+          <div class="judge-verdict" id="judge-verdict"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 關卡 5：壓軸荷包失血 3D 翻牌賽＆臨停速查＆結語（38:00–50:00） ========== -->
+    <section class="section" id="step5">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">STEP 5｜38:00–50:00（12 分鐘）</div>
+          <h2 class="section-title">壓軸荷包失血 3D 翻牌賽：翻開避雷，把今天學費賺回來！</h2>
+          <p class="section-sub">涵蓋國道佔道、逃磅 9 萬、裝載安全帶、危駕燈光、輕軌平交道、肇事處理與臨停 10-5-60-40（點右上角 🔍 可放大投影）。</p>
+        </div>
+        <button class="ghost-btn" id="flip-all-btn">🔄 本組全部翻開／蓋上</button>
+      </div>
+
+      <div class="filter-bar" id="flip-filter-bar">
+        <button class="filter-btn active" data-cat="all">全部（10 張）</button>
+        <button class="filter-btn" data-cat="load">📦 裝載與安全</button>
+        <button class="filter-btn" data-cat="highway">🛣️ 高快速與行駛</button>
+        <button class="filter-btn" data-cat="parking">🅿️ 路口平交道與肇事</button>
+      </div>
+
+      <div class="flip-grid" id="flip-grid"></div>
+
+      <div class="pager-bar">
+        <button class="pager-btn" id="flip-prev-btn">◀ 上一組</button>
+        <span class="pager-indicator" id="flip-page-info">第 1 / 5 組（每頁 2 張大翻牌）</span>
+        <button class="pager-btn" id="flip-next-btn">下一組 ▶</button>
+      </div>
+
+      <!-- 臨停／停車距離速查條（支援點擊放大手繪圖解） -->
+      <div style="margin-top:14px;">
+        <div style="font-size:0.98rem; font-weight:900; color:#fde68a; margin-bottom:6px;">
+          🅿️ 路邊臨停與停車「10-5-60-40」防單速查（道安 §111–112｜點擊任一格放大看手繪圖解！）
+        </div>
+        <div class="ruler-strip" style="margin-top:0;">
+          <button type="button" class="ruler-box is-clickable" data-zoom="assets/step4_ruler1_10m.webp" data-save-key="ruler1" data-save-amt="600" title="點擊放大看手繪圖解">
+            <div class="ruler-num">10 公尺內</div>
+            <div class="ruler-desc"><strong>交岔路口／公車站</strong><br />禁止臨時停車（§55 罰 300–600）</div>
+            <span class="ruler-zoom-tag">🔍 看圖解</span>
+          </button>
+          <button type="button" class="ruler-box is-clickable" data-zoom="assets/step4_ruler2_5m.webp" data-save-key="ruler2" data-save-amt="600" title="點擊放大看手繪圖解">
+            <div class="ruler-num">5 公尺內</div>
+            <div class="ruler-desc"><strong>消防栓／消防車出入口</strong><br />禁止臨時停車，擋救火超母湯</div>
+            <span class="ruler-zoom-tag">🔍 看圖解</span>
+          </button>
+          <button type="button" class="ruler-box is-clickable" data-zoom="assets/step4_ruler3_6040.webp" data-save-key="ruler3" data-save-amt="1200" title="點擊放大看手繪圖解">
+            <div class="ruler-num">60cm / 40cm</div>
+            <div class="ruler-desc"><strong>順行緊靠路邊距離</strong><br />汽車臨停≤60cm、停車與機車≤40cm</div>
+            <span class="ruler-zoom-tag">🔍 看圖解</span>
+          </button>
+          <button type="button" class="ruler-box is-clickable" data-zoom="assets/step4_ruler4_doublepark.webp" data-save-key="ruler4" data-save-amt="2400" title="點擊放大看手繪圖解">
+            <div class="ruler-num">併排 2,400 元</div>
+            <div class="ruler-desc"><strong>一般違停 600–1,200</strong><br />✨ 接送未滿 7 歲／身障者不受 3 分鐘限</div>
+            <span class="ruler-zoom-tag">🔍 看圖解</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 壓軸收尾回本總結條 -->
+      <div class="finale-strip">
+        <div class="finale-text" id="finale-summary-text">
+          🎉 <strong>課程結語：</strong>法規是保護自己與家人的護身符！今天已幫大家避開累計 <strong>$0</strong> 潛在罰鍰，祝福各位一路平安，永遠不用再回來上道安講習！
+        </div>
+        <button class="cta-btn" id="open-savings-summary-btn" style="padding:8px 16px; font-size:0.94rem;">🏆 查看今日回本成績單</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 底部控制列 ==================== -->
+  <footer>
+    <span id="footer-step-info">目前關卡：1. 開場掃雷（1 / 5）｜鍵盤 ← / → 快速切換</span>
+    <div style="display:flex; gap:8px;">
+      <button class="ghost-btn" id="prev-step-btn" style="padding:5px 12px; font-size:0.8rem;">← 上一關</button>
+      <button class="ghost-btn" id="next-step-btn" style="padding:5px 12px; font-size:0.8rem;">下一關 →</button>
+    </div>
+  </footer>
+
+  <!-- ==================== 📖 完整紅字條文速查彈窗 ==================== -->
+  <div class="modal-backdrop" id="statute-modal" role="dialog" aria-modal="true" aria-label="完整紅字條文速查">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:1.08rem; font-weight:900;">📖 交通法令｜完整紅字條文速查（壹～捌章）</h3>
+          <p style="font-size:0.78rem; color:#94a3b8;">輸入關鍵字即時篩選（例如：記點、30日、救護車、平交道、安全帶、肇事）</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" class="modal-search" id="statute-search" placeholder="🔍 搜尋關鍵字或條號..." />
+          <button class="ghost-btn" id="close-statute-btn">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="modal-body" id="statute-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 🎲 互動 D：講師破冰快閃提問彈窗 ==================== -->
+  <div class="modal-backdrop" id="icebreaker-modal" role="dialog" aria-modal="true" aria-label="講師破冰快閃提問">
+    <div class="icebreaker-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="brand-badge" style="font-size:0.86rem; padding:4px 12px;">🎲 現場破冰快閃提問</span>
+        <button class="ghost-btn" id="close-icebreaker-btn">✕ 關閉</button>
+      </div>
+      <div class="icebreaker-q" id="icebreaker-q"></div>
+      <div class="icebreaker-tip" id="icebreaker-tip"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="ghost-btn" id="toggle-icebreaker-tip-btn">💡 顯示講師接話提示</button>
+        <button class="cta-btn" id="next-icebreaker-btn" style="padding:9px 18px;">🎲 再抽一題！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 🏆 互動 B：今日賺回學費成績單彈窗 ==================== -->
+  <div class="modal-backdrop" id="savings-modal" role="dialog" aria-modal="true" aria-label="今日避雷省錢成績單">
+    <div class="icebreaker-box" style="border-color: rgba(34, 197, 94, 0.7);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="brand-badge" style="background:linear-gradient(135deg,#16a34a,#059669); font-size:0.88rem; padding:4px 12px;">💰 今日賺回學費成績單</span>
+        <button class="ghost-btn" id="close-savings-btn">✕ 關閉</button>
+      </div>
+      <div id="savings-modal-body" style="margin:16px 0; font-size:1.18rem; line-height:1.68; color:#f1f5f9;"></div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="cta-btn" id="close-savings-ok-btn" style="padding:9px 20px;">👍 太讚了，繼續上課！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 圖片全螢幕放大燈箱 -->
+  <div class="img-lightbox" id="img-lightbox" title="點擊任意處或按 ESC 關閉">
+    <img id="img-lightbox-target" src="" alt="放大預覽圖片" />
+  </div>
+
+  <!-- 🎯 投影雷射筆光點（點擊穿透，不影響任何按鈕與翻牌） -->
+  <div class="laser-dot" id="laser-dot" aria-hidden="true"></div>
+
+  <!-- 方案 B：離線雙擊免伺服器，依序載入資料檔與互動引擎 -->
+  <script src="js/course-data.js"></script>
+  <script src="js/course-engine.js"></script>
+</body>
+</html>
