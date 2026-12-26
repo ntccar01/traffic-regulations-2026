@@ -161,33 +161,153 @@
   }
 
   function bindGlobalControls() {
-    // 計時器
-    document.getElementById("timer-start").addEventListener("click", () => {
+    // 計時器（支援自訂分鐘與時間到休息提醒）
+    let customPresetMins = DATA.meta.durationMinutes || 50;
+    let breakTimerId = null;
+    let breakSecsLeft = 600;
+
+    function playGentleChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.22 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.55);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.22); osc.stop(ctx.currentTime + i * 0.22 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    function showBreakAlert() {
+      const chk = document.getElementById("rsBreakSoundChk");
+      if (!chk || chk.checked) {
+        playGentleChime();
+        const msg = document.getElementById("rsBreakMsgInput")?.value?.trim() || "☕ 本節課時間到！建議讓學員休息 10 分鐘，起身喝水活動一下～";
+        const txtEl = document.getElementById("rsBreakAlertText");
+        if (txtEl) txtEl.textContent = msg;
+        const box = document.getElementById("rsBreakClockBox");
+        if (box) box.style.display = "none";
+        const sb = document.getElementById("rsStartBreakBtn");
+        if (sb) sb.style.display = "inline-flex";
+        document.getElementById("rsBreakAlertModal")?.classList.add("open");
+      }
+    }
+
+    function startOrPauseTimer() {
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
-        document.getElementById("timer-start").textContent = "開始";
+        document.getElementById("timer-start").textContent = "繼續";
         return;
+      }
+      if (timerSeconds <= 0) {
+        timerSeconds = customPresetMins * 60;
+        updateTimerDisplay();
       }
       document.getElementById("timer-start").textContent = "暫停";
       timerInterval = setInterval(() => {
         if (timerSeconds > 0) {
           timerSeconds--;
           updateTimerDisplay();
-        } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          document.getElementById("timer-start").textContent = "結束";
+          if (timerSeconds === 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById("timer-start").textContent = "時間到";
+            showBreakAlert();
+          }
         }
       }, 1000);
-    });
+    }
+
+    document.getElementById("timer-start").addEventListener("click", startOrPauseTimer);
 
     document.getElementById("timer-reset").addEventListener("click", () => {
       clearInterval(timerInterval);
       timerInterval = null;
-      timerSeconds = (DATA.meta.durationMinutes || 50) * 60;
+      timerSeconds = customPresetMins * 60;
       document.getElementById("timer-start").textContent = "開始";
       updateTimerDisplay();
+    });
+
+    const openTimerModal = () => {
+      const inp = document.getElementById("rsCustomMinsInput");
+      if (inp) inp.value = Math.max(1, Math.round(timerSeconds / 60) || customPresetMins);
+      document.getElementById("rsTimerModal")?.classList.add("open");
+    };
+    const closeTimerModal = () => document.getElementById("rsTimerModal")?.classList.remove("open");
+    const closeBreakAlert = () => {
+      clearInterval(breakTimerId); breakTimerId = null;
+      document.getElementById("rsBreakAlertModal")?.classList.remove("open");
+    };
+
+    document.getElementById("timer-display")?.addEventListener("click", openTimerModal);
+    document.getElementById("timer-config")?.addEventListener("click", openTimerModal);
+    document.getElementById("rsCloseTimerBtn")?.addEventListener("click", closeTimerModal);
+    document.getElementById("rsTimerModal")?.addEventListener("click", (e) => { if (e.target.id === "rsTimerModal") closeTimerModal(); });
+    document.querySelectorAll(".rs-preset-btn").forEach(b => b.addEventListener("click", () => {
+      const inp = document.getElementById("rsCustomMinsInput");
+      if (inp) inp.value = b.dataset.mins;
+    }));
+    document.getElementById("rsMinus5Btn")?.addEventListener("click", () => {
+      const inp = document.getElementById("rsCustomMinsInput");
+      if (inp) inp.value = Math.max(1, (parseInt(inp.value, 10) || customPresetMins) - 5);
+    });
+    document.getElementById("rsPlus5Btn")?.addEventListener("click", () => {
+      const inp = document.getElementById("rsCustomMinsInput");
+      if (inp) inp.value = Math.min(180, (parseInt(inp.value, 10) || customPresetMins) + 5);
+    });
+    document.getElementById("rsAddLive5Btn")?.addEventListener("click", () => {
+      timerSeconds = Math.max(60, timerSeconds + 5 * 60);
+      updateTimerDisplay();
+      closeTimerModal();
+    });
+    const applyCustom = (autoStart) => {
+      const raw = parseInt(document.getElementById("rsCustomMinsInput")?.value, 10);
+      customPresetMins = isNaN(raw) ? 50 : Math.max(1, Math.min(180, raw));
+      clearInterval(timerInterval); timerInterval = null;
+      timerSeconds = customPresetMins * 60;
+      document.getElementById("timer-start").textContent = "開始";
+      updateTimerDisplay();
+      closeTimerModal();
+      if (autoStart) startOrPauseTimer();
+    };
+    document.getElementById("rsApplyOnlyBtn")?.addEventListener("click", () => applyCustom(false));
+    document.getElementById("rsApplyStartBtn")?.addEventListener("click", () => applyCustom(true));
+    document.getElementById("rsStartBreakBtn")?.addEventListener("click", () => {
+      clearInterval(breakTimerId); breakSecsLeft = 600;
+      document.getElementById("rsBreakClockBox").style.display = "block";
+      document.getElementById("rsStartBreakBtn").style.display = "none";
+      const upd = () => {
+        const m = String(Math.floor(breakSecsLeft / 60)).padStart(2, "0");
+        const s = String(breakSecsLeft % 60).padStart(2, "0");
+        document.getElementById("rsBreakClockDisplay").textContent = `${m}:${s}`;
+      };
+      upd();
+      breakTimerId = setInterval(() => {
+        if (breakSecsLeft > 0) {
+          breakSecsLeft--; upd();
+          if (breakSecsLeft === 0) {
+            clearInterval(breakTimerId); breakTimerId = null;
+            playGentleChime();
+            document.getElementById("rsBreakClockDisplay").textContent = "準備上課！";
+          }
+        }
+      }, 1000);
+    });
+    document.getElementById("rsExtend5Btn")?.addEventListener("click", () => {
+      closeBreakAlert();
+      timerSeconds = 5 * 60;
+      updateTimerDisplay();
+      startOrPauseTimer();
+    });
+    document.getElementById("rsCloseBreakBtn")?.addEventListener("click", closeBreakAlert);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeBreakAlert(); closeTimerModal(); }
     });
 
     // 🔴 紅字重點透視鏡開關

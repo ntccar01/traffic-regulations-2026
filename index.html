@@ -23,9 +23,10 @@
       <button class="tool-btn" id="open-icebreaker-btn" title="隨機抽一題生活破冰提問，一秒炒熱教室氣氛">🎲 破冰提問</button>
       <button class="tool-btn red-toggle" id="red-focus-btn" title="一鍵高亮原簡報所有紅字重點">🔴 紅字透視</button>
       <button class="tool-btn" id="open-statute-btn" title="查詢完整紅字法條原文">📖 條文速查</button>
-      <div class="timer-box">
-        <span class="timer-display" id="timer-display">50:00</span>
+      <div class="timer-box" title="點擊時間或 ⚙️ 可自訂上課分鐘數，時間到自動跳出休息提醒">
+        <span class="timer-display" id="timer-display" style="cursor:pointer;" title="點擊自訂上課時間">50:00</span>
         <button class="timer-btn" id="timer-start">開始</button>
+        <button class="timer-btn" id="timer-config" title="自訂上課時間與休息提醒">⚙️</button>
         <button class="timer-btn" id="timer-reset">重置</button>
       </div>
     </div>
@@ -347,6 +348,66 @@
       <div id="savings-modal-body" style="margin:16px 0; font-size:1.18rem; line-height:1.68; color:#f1f5f9;"></div>
       <div style="display:flex; justify-content:flex-end;">
         <button class="cta-btn" id="close-savings-ok-btn" style="padding:9px 20px;">👍 太讚了，繼續上課！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⏱️ 自訂上課時間彈窗 -->
+  <div class="modal-backdrop" id="rsTimerModal" role="dialog" aria-modal="true" style="z-index:9800;">
+    <div class="icebreaker-box" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <span class="brand-badge" style="font-size:0.9rem; padding:5px 14px;">⏱️ 講師自訂上課時間與休息提醒</span>
+        <button class="ghost-btn" id="rsCloseTimerBtn">✕ 關閉</button>
+      </div>
+      <div style="font-size:0.92rem; color:#cbd5e1; font-weight:800; margin-bottom:8px;">⚡ 快速套用常用節數：</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="ghost-btn rs-preset-btn" data-mins="15">15 分</button>
+        <button class="ghost-btn rs-preset-btn" data-mins="20">20 分</button>
+        <button class="ghost-btn rs-preset-btn" data-mins="30">30 分</button>
+        <button class="ghost-btn rs-preset-btn" data-mins="40">40 分</button>
+        <button class="ghost-btn rs-preset-btn" data-mins="50">50 分</button>
+        <button class="ghost-btn rs-preset-btn" data-mins="60">60 分</button>
+      </div>
+      <div style="background:rgba(15,23,42,0.85); border:1.5px solid #334155; border-radius:14px; padding:13px; margin-bottom:13px;">
+        <div style="font-size:0.92rem; color:#fde047; font-weight:900; margin-bottom:8px;">🎚️ 自行輸入上課分鐘數（1～180 分鐘）：</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="ghost-btn" id="rsMinus5Btn">－5 分</button>
+          <input id="rsCustomMinsInput" type="number" min="1" max="180" value="50" style="width:88px; text-align:center; font-size:1.3rem; font-weight:900; background:#0b1120; color:#fde047; border:2px solid #f59e0b; border-radius:10px; padding:6px 8px;" />
+          <span style="font-weight:900; color:#e2e8f0;">分鐘</span>
+          <button class="ghost-btn" id="rsPlus5Btn">＋5 分</button>
+          <button class="ghost-btn" id="rsAddLive5Btn" style="margin-left:auto; border-color:#38bdf8; color:#7dd3fc;">⚡ 課中 +5 分</button>
+        </div>
+      </div>
+      <div style="background:rgba(15,23,42,0.85); border:1.5px solid #334155; border-radius:14px; padding:12px 13px; margin-bottom:14px; display:flex; flex-direction:column; gap:8px;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.92rem; font-weight:800; color:#e2e8f0; cursor:pointer;">
+          <input type="checkbox" id="rsBreakSoundChk" checked style="width:18px; height:18px;" />
+          🔔 時間到播放輕柔叮咚提示音＋彈出休息提醒
+        </label>
+        <input id="rsBreakMsgInput" type="text" value="☕ 本節課時間到！建議讓學員休息 10 分鐘，起身喝水活動一下～" style="width:100%; background:#0b1120; color:#f8fafc; border:1px solid #334155; border-radius:8px; padding:8px 10px; font-size:0.9rem; font-weight:700;" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="ghost-btn" id="rsApplyOnlyBtn">套用時間</button>
+        <button class="cta-btn" id="rsApplyStartBtn" style="padding:9px 18px;">▶ 套用並立即開始倒數</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ☕ 時間到：學員休息提醒彈窗 -->
+  <div class="modal-backdrop" id="rsBreakAlertModal" role="dialog" aria-modal="true" style="z-index:9850;">
+    <div class="icebreaker-box" style="max-width:580px; text-align:center; border-color:#22c55e;">
+      <div style="font-size:3.5rem; line-height:1; margin-bottom:8px;">☕</div>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.1rem); font-weight:900; color:#fde047; margin-bottom:10px;">本節課時間到囉！</h2>
+      <div id="rsBreakAlertText" style="font-size:1.18rem; color:#f8fafc; font-weight:800; line-height:1.55; margin-bottom:16px;">
+        ☕ 本節課時間到！建議讓學員休息 10 分鐘，起身喝水活動一下～
+      </div>
+      <div id="rsBreakClockBox" style="display:none; background:rgba(15,23,42,0.92); border:2px solid #22c55e; border-radius:16px; padding:16px; margin-bottom:16px;">
+        <div style="font-size:0.96rem; color:#86efac; font-weight:900; margin-bottom:4px;">🌿 下課休息倒數中（時間到請準時回座）</div>
+        <div id="rsBreakClockDisplay" style="font-size:clamp(2.8rem,7vh,4.2rem); font-weight:900; color:#fde047; letter-spacing:3px;">10:00</div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="cta-btn" id="rsStartBreakBtn" style="padding:10px 18px; background:linear-gradient(135deg,#16a34a,#0d9488); color:#fff;">☕ 啟動 10 分鐘下課休息倒數</button>
+        <button class="ghost-btn" id="rsExtend5Btn">➕ 再延長 5 分鐘繼續講</button>
+        <button class="ghost-btn" id="rsCloseBreakBtn">✕ 知道了，關閉提醒</button>
       </div>
     </div>
   </div>
